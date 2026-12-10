@@ -2712,3 +2712,35 @@ img {
     }
 
 }
+
+/* ===== Add to the END of style.css ===== */
+
+/* Full-width "All sites" block, list split into two columns */
+.other-sites {
+    width: 100%;
+    margin-top: 4rem;
+}
+
+.other-sites-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(9, auto);   /* 01–09 left, 10–17 right */
+    grid-auto-flow: column;
+    column-gap: 3rem;
+}
+
+.other-sites-list > li { min-width: 0; }
+.other-sites-list .other-site { height: 100%; }
+.other-sites-list .site-url { overflow-wrap: anywhere; }
+
+/* One column on tablets/phones */
+@media (max-width: 900px) {
+    .other-sites-list {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+}
